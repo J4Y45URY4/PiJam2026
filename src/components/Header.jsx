@@ -23,7 +23,7 @@ export default function Header() {
     { label: 'Why Pi Jam', id: 'about' },
     CONFIG.showTracks && { label: 'Tracks', id: 'tracks' },
     { label: 'Explore Pi 5', id: 'board-explorer' },
-    { label: 'Call for Speakers', id: 'speakers' },
+    { label: 'Speakers', id: 'speakers' },
     { label: 'Call for Projects', id: 'projects' },
     CONFIG.showSchedule && { label: 'Schedule', id: 'schedule' }
   ].filter(Boolean).map((item, idx) => ({

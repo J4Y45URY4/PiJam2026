@@ -1,139 +1,95 @@
-import React, { useState } from 'react';
-import { Calendar, Clock, Terminal } from 'lucide-react';
+import React from 'react';
+import { Clock, Terminal } from 'lucide-react';
 
-const SCHEDULE_DATA = {
-  day1: [
-    {
-      time: '09:00 AM',
-      tLabel: 'T+0.00',
-      title: 'Boot Sequence & Power-On',
-      desc: 'Check-in, badge flashing, coffee, and developer networking.',
-      speaker: 'System Organizers',
-      type: 'system'
-    },
-    {
-      time: '10:00 AM',
-      tLabel: 'T+1.00',
-      title: 'Opening Keynote: Fusing Heritage with Hardware',
-      desc: 'An exploration of physical engineering, and the Kochi maker roadmap.',
-      speaker: 'Pi Jam Panel',
-      type: 'keynote'
-    },
-    {
-      time: '11:00 AM',
-      tLabel: 'T+2.00',
-      title: 'Core 0: Quantizing LLMs for Microcontrollers',
-      desc: 'Hands-on session covering model pruning, quantization, and edge deployment.',
-      speaker: 'Dr. Anjali Menon',
-      type: 'workshop'
-    },
-    {
-      time: '12:30 PM',
-      tLabel: 'T+3.50',
-      title: 'Power Cycle ',
-      desc: 'A  High current intake, system cooldown.',
-      speaker: 'None',
-      type: 'system'
-    },
-    {
-      time: '01:30 PM',
-      tLabel: 'T+4.50',
-      title: 'Core 1: High-Speed PCB Design & ESD Protection',
-      desc: 'Interactive workshop on multilayer layouts, differential routing, and EMI shielding in KiCad.',
-      speaker: 'Rohan K. Kurian',
-      type: 'workshop'
-    },
-    {
-      time: '03:00 PM',
-      tLabel: 'T+6.00',
-      title: 'Hardware Lab // Open Hack Session',
-      desc: 'Teams claim development kits (RPi5, ESP32, sensors) and begin prototyping.',
-      speaker: 'Mentors',
-      type: 'hacking'
-    }
-  ],
-  day2: [
-    {
-      time: '09:30 AM',
-      tLabel: 'T+12.50',
-      title: 'Core 2: Woodwork Meets Wires — Kinetic Crafts',
-      desc: 'Fusing CNC-milled wood frames with stepper motors and interactive sensor feeds.',
-      speaker: 'Meera Zachariah',
-      type: 'workshop'
-    },
-    {
-      time: '11:00 AM',
-      tLabel: 'T+14.00',
-      title: 'Core 3: Writing Custom RP1 Driver Nodes on Pi 5',
-      desc: 'Deep-dive into driver compilation, writing overlays, and mapping SPI/I2C channels.',
-      speaker: 'Vikram Sen',
-      type: 'workshop'
-    },
-    {
-      time: '12:30 PM',
-      tLabel: 'T+15.50',
-      title: 'Power Cycle // System Reset',
-      desc: 'Lunch and informal project alignment before demo boards freeze.',
-      speaker: 'None',
-      type: 'system'
-    },
-    {
-      time: '01:30 PM',
-      tLabel: 'T+16.50',
-      title: 'Hackathon Demos & Developer Review',
-      desc: 'Live demos of built systems. Judges evaluate based on utility, craftsmanship, and code elegance.',
-      speaker: 'All Teams',
-      type: 'hacking'
-    },
-    {
-      time: '04:00 PM',
-      tLabel: 'T+19.00',
-      title: 'Awards & Interrupt Shutdown',
-      desc: 'Distribution of prizes, custom copper plaques, and closing remarks.',
-      speaker: 'System Organizers',
-      type: 'keynote'
-    }
-  ]
-};
+const SCHEDULE_DATA = [
+  {
+    time: '10:30 AM - 11:00 AM',
+    tLabel: '10:30 AM',
+    title: 'Getting Started with Raspberry Pi',
+    desc: 'An introductory guide for beginners on hardware setup, OS installation, and basic GPIO operations.',
+    speaker: 'Sanal Sivakumar',
+    type: 'talk'
+  },
+  {
+    time: '11:10 AM - 11:40 AM',
+    tLabel: '11:10 AM',
+    title: 'IoT Made Easy: MQTT & Node-RED on Raspberry Pi',
+    desc: 'Connecting sensors, sending messages via MQTT, and creating visual automation flows using Node-RED.',
+    speaker: 'Ashish Joy & Nikhil Nair',
+    type: 'talk'
+  },
+  {
+    time: '11:50 AM - 12:10 PM',
+    tLabel: '11:50 AM',
+    title: 'How and Why I Built a Custom Macro Pad',
+    desc: 'Step-by-step design walk of building a custom USB macro pad using Raspberry Pi Silicon.',
+    speaker: 'Abhiram NJ',
+    type: 'talk'
+  },
+  {
+    time: '12:15 PM - 12:30 PM',
+    tLabel: '12:15 PM',
+    title: 'Break & Networking',
+    desc: 'System rest. Connect with makers at their showcase desks and swap project telemetry.',
+    speaker: 'None',
+    type: 'system'
+  },
+  {
+    time: '12:30 PM - 01:10 PM',
+    tLabel: '12:30 PM',
+    title: 'Running Gemma on Raspberry Pi',
+    desc: 'Deploying Google\'s lightweight Gemma open LLM model directly on local Raspberry Pi hardware.',
+    speaker: 'Mohammed Shan',
+    type: 'talk'
+  },
+  {
+    time: '01:10 PM - 02:00 PM',
+    tLabel: '01:10 PM',
+    title: 'Lunch Break',
+    desc: 'Informal food, maker discussions, and cooling cycles.',
+    speaker: 'None',
+    type: 'system'
+  },
+  {
+    time: '02:10 PM - 02:30 PM',
+    tLabel: '02:10 PM',
+    title: 'How to Setup Your Own Local Cloud',
+    desc: 'Setting up private local cloud storage, server containers, and access pipelines on a single Pi board.',
+    speaker: 'Rishi Krishna S',
+    type: 'talk'
+  },
+  {
+    time: '02:40 PM - 03:00 PM',
+    tLabel: '02:40 PM',
+    title: 'How I Built an Autonomous Drone Using Raspberry Pi',
+    desc: 'Telemetry logging, sensor interfacing, and building the flight control loop using Pi processors.',
+    speaker: 'Vaishnav Prabhandh',
+    type: 'talk'
+  }
+];
 
 export default function Schedule() {
-  const [activeDay, setActiveDay] = useState('day1');
-
   return (
     <section id="schedule" className="py-20 px-6 md:px-12 bg-kasavu border-t-[3.5px] border-teak relative">
       {/* Clean graph paper decoration */}
       <div className="absolute inset-0 charupadi-overlay pointer-events-none opacity-30" />
-      
+
       <div className="max-w-5xl mx-auto">
 
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b-2 border-teak">
           <div className="text-left mb-6 md:mb-0">
             <span className="font-mono text-xs uppercase tracking-[0.3em] text-brass font-black block mb-2">
-              Timing Diagram // Clock Waveform
+              Timining
             </span>
             <h2 className="font-sans font-black text-3xl md:text-4xl text-teak tracking-tight">
-              Event Bus Schedule
+              Event  Schedule
             </h2>
-            <p className="font-serif text-sm text-teak mt-1.5 font-bold">
-              Sequence of clock pulses, workshops, and hardware labs.
-            </p>
+
           </div>
 
-          {/* Day Selector Pill Container */}
-          <div className="flex space-x-2 font-mono text-xs p-1.5 bg-kasavu-dark border-2 border-teak rounded-lg shadow-[3px_3px_0px_0px_var(--color-teak)] self-start md:self-end">
-            <button
-              onClick={() => setActiveDay('day1')}
-              className={`px-4 py-2 uppercase tracking-wider rounded-md font-black transition-all duration-150 ${activeDay === 'day1' ? 'bg-brass text-white border-2 border-teak shadow-[2px_2px_0px_0px_var(--color-teak)]' : 'text-teak hover:bg-brass/10'}`}
-            >
-              Day 01 // Oct 24
-            </button>
-            <button
-              onClick={() => setActiveDay('day2')}
-              className={`px-4 py-2 uppercase tracking-wider rounded-md font-black transition-all duration-150 ${activeDay === 'day2' ? 'bg-brass text-white border-2 border-teak shadow-[2px_2px_0px_0px_var(--color-teak)]' : 'text-teak hover:bg-brass/10'}`}
-            >
-              Day 02 // Oct 25
-            </button>
+          <div className="font-mono text-xs p-2 bg-kasavu-dark border-2 border-teak rounded-lg shadow-[3px_3px_0px_0px_var(--color-teak)] font-black text-brass uppercase tracking-wider">
+            July 11, 2026 // Saturday
           </div>
         </div>
 
@@ -143,12 +99,12 @@ export default function Schedule() {
           {/* Signal clock track line overlay (vertical) */}
           <div className="absolute top-0 bottom-0 left-[-2.5px] w-[3.5px] bg-teak pointer-events-none" />
 
-          {SCHEDULE_DATA[activeDay].map((item, idx) => (
+          {SCHEDULE_DATA.map((item, idx) => (
             <div key={idx} className="relative group text-left">
 
               {/* Bus trace connector joint (circle node) */}
               <div className="absolute left-[-42.5px] top-1.5 w-6.5 h-6.5 flex items-center justify-center bg-kasavu border-2.5 border-teak rounded-full group-hover:scale-110 transition-all duration-200 shadow-[1.5px_1.5px_0px_0px_var(--color-teak)]">
-                <div className={`w-2.5 h-2.5 rounded-full border border-teak ${item.type === 'system' ? 'bg-brass' : item.type === 'keynote' ? 'bg-terracotta' : 'bg-leaf-green'}`} />
+                <div className={`w-2.5 h-2.5 rounded-full border border-teak ${item.type === 'system' ? 'bg-brass' : 'bg-leaf-green'}`} />
               </div>
 
               {/* Day Time Register block */}
@@ -156,7 +112,7 @@ export default function Schedule() {
 
                 {/* Time & Logic Clock Indicator */}
                 <div className="md:col-span-1 flex md:flex-col items-baseline md:items-start justify-between md:justify-start">
-                  <div className="flex items-center text-teak font-sans font-black text-lg tracking-wider">
+                  <div className="flex items-center text-teak font-sans font-black text-sm tracking-wider">
                     <Clock className="w-4 h-4 mr-1.5 text-brass" /> {item.time}
                   </div>
                   <span className="font-mono text-[10px] text-brass font-black uppercase tracking-widest mt-1">
