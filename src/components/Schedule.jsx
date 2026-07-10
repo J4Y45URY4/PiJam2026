@@ -3,68 +3,92 @@ import { Clock, Terminal } from 'lucide-react';
 
 const SCHEDULE_DATA = [
   {
-    time: '10:30 AM - 11:00 AM',
-    tLabel: '10:30 AM',
+    time: '10:00 AM - 10:15 AM',
+    tLabel: '10:00 AM',
+    title: 'Introduction to TinkerHub',
+    desc: 'Welcome note and overview of the TinkerHub community, maker culture, and the Pi Jam event outline.',
+    speaker: 'None',
+    type: 'system'
+  },
+  {
+    time: '10:15 AM - 10:45 AM',
+    tLabel: '10:15 AM',
     title: 'Getting Started with Raspberry Pi',
     desc: 'An introductory guide for beginners on hardware setup, OS installation, and basic GPIO operations.',
     speaker: 'Sanal Sivakumar',
     type: 'talk'
   },
   {
-    time: '11:10 AM - 11:40 AM',
-    tLabel: '11:10 AM',
+    time: '10:50 AM - 11:20 AM',
+    tLabel: '10:50 AM',
     title: 'IoT Made Easy: MQTT & Node-RED on Raspberry Pi',
     desc: 'Connecting sensors, sending messages via MQTT, and creating visual automation flows using Node-RED.',
     speaker: 'Ashish Joy & Nikhil Nair',
     type: 'talk'
   },
   {
-    time: '11:50 AM - 12:10 PM',
-    tLabel: '11:50 AM',
+    time: '11:20 AM - 11:40 AM',
+    tLabel: '11:20 AM',
     title: 'How and Why I Built a Custom Macro Pad',
     desc: 'Step-by-step design walk of building a custom USB macro pad using Raspberry Pi Silicon.',
     speaker: 'Abhiram NJ',
     type: 'talk'
   },
   {
-    time: '12:15 PM - 12:30 PM',
-    tLabel: '12:15 PM',
+    time: '11:40 AM - 12:00 PM',
+    tLabel: '11:40 AM',
     title: 'Break & Networking',
     desc: 'System rest. Connect with makers at their showcase desks and swap project telemetry.',
     speaker: 'None',
     type: 'system'
   },
   {
-    time: '12:30 PM - 01:10 PM',
-    tLabel: '12:30 PM',
+    time: '12:00 PM - 12:40 PM',
+    tLabel: '12:00 PM',
     title: 'Running Gemma on Raspberry Pi',
     desc: 'Deploying Google\'s lightweight Gemma open LLM model directly on local Raspberry Pi hardware.',
     speaker: 'Mohammed Shan',
     type: 'talk'
   },
   {
-    time: '01:10 PM - 02:00 PM',
-    tLabel: '01:10 PM',
+    time: '12:40 PM - 01:40 PM',
+    tLabel: '12:40 PM',
     title: 'Lunch Break',
     desc: 'Informal food, maker discussions, and cooling cycles.',
     speaker: 'None',
     type: 'system'
   },
   {
-    time: '02:10 PM - 02:30 PM',
-    tLabel: '02:10 PM',
+    time: '01:40 PM - 02:00 PM',
+    tLabel: '01:40 PM',
     title: 'How to Setup Your Own Local Cloud',
     desc: 'Setting up private local cloud storage, server containers, and access pipelines on a single Pi board.',
     speaker: 'Rishi Krishna S',
     type: 'talk'
   },
   {
-    time: '02:40 PM - 03:00 PM',
-    tLabel: '02:40 PM',
+    time: '02:00 PM - 02:20 PM',
+    tLabel: '02:00 PM',
     title: 'How I Built an Autonomous Drone Using Raspberry Pi',
     desc: 'Telemetry logging, sensor interfacing, and building the flight control loop using Pi processors.',
     speaker: 'Vaishnav Prabhandh',
     type: 'talk'
+  },
+  {
+    time: '02:20 PM - 03:00 PM',
+    tLabel: '02:20 PM',
+    title: 'Project Presentations',
+    desc: 'Showcasing innovative projects built by the community makers. Live demos and Q&A sessions.',
+    speaker: 'None',
+    type: 'system'
+  },
+  {
+    time: '03:00 PM - 04:00 PM',
+    tLabel: '03:00 PM',
+    title: 'Most Efficient LED Blink Competition',
+    desc: 'A fun hacking challenge to write the most efficient code to blink an LED on Raspberry Pi.',
+    speaker: 'None',
+    type: 'system'
   }
 ];
 
